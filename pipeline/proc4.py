@@ -1,7 +1,7 @@
 import glob,os,subprocess,json,sys,zipfile,shutil
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-W='/home/claude/work/';isz=json.load(open(W+'ig/img_sizes.json'))
+import os as _o; W=_o.path.dirname(_o.path.abspath(__file__))+'/';isz=json.load(open(W+'ig/img_sizes.json'))
 def enc(f):
     b=os.path.basename(f);o='/home/claude/ref-media/m/'+b
     if os.path.exists(o):return
