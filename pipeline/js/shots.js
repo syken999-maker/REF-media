@@ -31,6 +31,7 @@ async function one(vid){
  if(sam.length<8)return{vid,err:'nosamples',n:sam.length,dur};
  // 컷 분리
  const shots=[];let cur=[sam[0]];for(let i=1;i<sam.length;i++){if(hd(sam[i].hist,sam[i-1].hist)>.55||sam[i].t-sam[i-1].t>3){shots.push(cur);cur=[]}cur.push(sam[i])}shots.push(cur);
+ if(shots.length<=1&&dur>30)return{vid,err:'hidden',dur};
  const cand=[];for(const s of shots){const len=s[s.length-1].t-s[0].t;if(s.length<2&&len<.4)continue;const ns=len>5?Math.ceil(len/4.5):1;for(let g=0;g<ns;g++){const k=s[Math.min(s.length-1,Math.floor((g+.5)*s.length/ns))];
   if(k.m<22||k.m>238||k.sd<16||k.sh<4)continue;if(k.t<1.5||k.t>dur-2)continue;cand.push({...k,len:len/ns})}}
  if(!cand.length)return{vid,err:'nocand',n:sam.length,shots:shots.length,dur};
@@ -51,8 +52,9 @@ async function one(vid){
 W.start=async()=>{if(W.running)return'already';W.running=true;const TK=String(Math.random());localStorage.setItem('sh2_owner',TK);let f=document.getElementById('yf');if(!f){document.body.innerHTML='';document.body.style.cssText='margin:0;background:#000';f=document.createElement('iframe');f.id='yf';f.allow='autoplay';f.style.cssText='width:1280px;height:820px;border:0';document.body.appendChild(f)}
  const q=LS('sh2_q')||[];while(W.running&&localStorage.getItem('sh2_owner')===TK){const i=LS('sh2_i')||0;if(i>=q.length){W.running=false;W.log.push('ALL DONE');break}const vid=q[i];W.cur=vid;let r;
   try{r=await Promise.race([one(vid),S(300000).then(()=>({vid,err:'timeout'}))])}catch(e){r={vid,err:String(e).slice(0,80)}}
+  if(r.err==='hidden'||r.err==='nosamples'){W.hid=(W.hid||0)+1;W.log.push(vid+' wait-visible');f.src='about:blank';await S(60000);continue}
   if(r.err){const e=LS('sh2_err')||{};e[vid]=r.err;LS('sh2_err',e)}const st=LS('sh2_st')||{ok:0,shots:0,err:0};if(r.err)st.err++;else{st.ok++;st.shots+=r.keep.length}LS('sh2_st',st);
   W.log.push(vid+' '+(r.err||r.keep.length));if(W.log.length>30)W.log.shift();LS('sh2_i',i+1);f.src='about:blank';await S(400)}return'stopped'};
 W.stop=()=>{W.running=false;return'stopping'};
-W.status=()=>({fb:W.fb||0,i:LS('sh2_i'),of:(LS('sh2_q')||[]).length,st:LS('sh2_st'),cur:W.cur,run:W.running,log:W.log.slice(-6).join(' | ')});
+W.status=()=>({fb:W.fb||0,hid:W.hid||0,i:LS('sh2_i'),of:(LS('sh2_q')||[]).length,st:LS('sh2_st'),cur:W.cur,run:W.running,log:W.log.slice(-6).join(' | ')});
 })();'SH ok'
