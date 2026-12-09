@@ -42,7 +42,9 @@ async function one(vid){
  pick.sort((a,b)=>a.t-b.t);
  try{p.setPlaybackQualityRange('hd1080','hd1080')}catch(e){}
  const out=[];const C=document.createElement('canvas');let n=0;
- for(const o of pick){v.currentTime=o.t;await new Promise(r=>{v.addEventListener('seeked',r,{once:true});setTimeout(r,6000)});
+ await S(1200);let bad=0;
+ for(const o of pick){if(bad>=3)break;v=d.querySelector('video.html5-main-video')||v;if(v.readyState===0){try{p.seekTo(o.t,true);p.pauseVideo()}catch(e){}for(let w=0;w<20&&v.readyState<2;w++)await S(300)}else{v.currentTime=o.t;await new Promise(r=>{v.addEventListener('seeked',r,{once:true});setTimeout(r,6000)})}
+  if(v.readyState<2){bad++;continue}
   await new Promise(r=>{let ok=false;v.requestVideoFrameCallback(()=>{ok=true;r()});setTimeout(()=>{if(!ok)r()},700)});
   if(v.videoWidth<1000){for(let w=0;w<6&&v.videoWidth<1000;w++){await S(500)}v.currentTime=o.t+.001;await new Promise(r=>{v.addEventListener('seeked',r,{once:true});setTimeout(r,5000)});await S(150)}
   const vw=v.videoWidth,vh=v.videoHeight;if(!vw)continue;const ow=Math.min(720,vw),oh=Math.round(ow*vh/vw);C.width=ow;C.height=oh;const cx=C.getContext('2d');cx.drawImage(v,0,0,ow,oh);
