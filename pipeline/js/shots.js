@@ -27,6 +27,7 @@ async function one(vid){
  v.requestVideoFrameCallback(cb);v.playbackRate=16;try{await v.play()}catch(e){}
  const t0=Date.now();let lt=-1,still=0;while(!v.ended&&v.currentTime<dur-.3&&Date.now()-t0<dur/16*1000*3+20000){await S(1000);if(p&&p.classList.contains('ad-showing')){v.muted=true;d.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern')?.click()}if(Math.abs(v.currentTime-lt)<.01){if(++still>8){try{await v.play()}catch(e){}}if(still>20)break}else still=0;lt=v.currentTime;if(v.playbackRate!==16)v.playbackRate=16}
  stop=true;v.pause();v.playbackRate=1;
+ if(sam.length<Math.min(40,dur/3)){W.fb=(W.fb||0)+1;sam.length=0;const st=Math.max(.5,dur/320);for(let t=.2;t<dur-.3;t+=st){v.currentTime=t;await new Promise(r=>{v.addEventListener('seeked',r,{once:true});setTimeout(r,3000)});try{x.drawImage(v,0,0,64,36);const F=feat(x,64,36);F.t=t;sam.push(F)}catch(e){}}}
  if(sam.length<8)return{vid,err:'nosamples',n:sam.length,dur};
  // 컷 분리
  const shots=[];let cur=[sam[0]];for(let i=1;i<sam.length;i++){if(hd(sam[i].hist,sam[i-1].hist)>.55||sam[i].t-sam[i-1].t>3){shots.push(cur);cur=[]}cur.push(sam[i])}shots.push(cur);
@@ -53,5 +54,5 @@ W.start=async()=>{if(W.running)return'already';W.running=true;const TK=String(Ma
   if(r.err){const e=LS('sh2_err')||{};e[vid]=r.err;LS('sh2_err',e)}const st=LS('sh2_st')||{ok:0,shots:0,err:0};if(r.err)st.err++;else{st.ok++;st.shots+=r.keep.length}LS('sh2_st',st);
   W.log.push(vid+' '+(r.err||r.keep.length));if(W.log.length>30)W.log.shift();LS('sh2_i',i+1);f.src='about:blank';await S(400)}return'stopped'};
 W.stop=()=>{W.running=false;return'stopping'};
-W.status=()=>({i:LS('sh2_i'),of:(LS('sh2_q')||[]).length,st:LS('sh2_st'),cur:W.cur,run:W.running,log:W.log.slice(-6).join(' | ')});
+W.status=()=>({fb:W.fb||0,i:LS('sh2_i'),of:(LS('sh2_q')||[]).length,st:LS('sh2_st'),cur:W.cur,run:W.running,log:W.log.slice(-6).join(' | ')});
 })();'SH ok'
