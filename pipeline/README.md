@@ -1,4 +1,4 @@
-# NEWX REF SITE — 인스타 정기 최신화 런북 (10일마다)
+# NEWX REF SITE — 인스타 정기 최신화 런북 (3일마다)
 
 사이트: https://syken999-maker.github.io/REF/angle-gallery/ (repo `syken999-maker/REF`, 페이지 `angle-gallery/index.html`)
 미디어: repo `syken999-maker/REF-media` 의 `m/` (Pages: https://syken999-maker.github.io/REF-media/m/)
@@ -10,7 +10,8 @@
 2. 빌드: `REPO` 경로는 build_nx.py 상단(/home/claude/ref/angle-gallery/), 미디어 목록은 /home/claude/ref-media/m/ 를 본다.
 
 ## 수집 (사용자 크롬, Claude in Chrome, instagram.com 로그인 계정 newxsunokay)
-- 대상 계정: `targets.json` (84개) + 내 저장함.
+- 대상 계정: `targets.json` (1,518개 — 사이트에 있는 모든 인스타 계정) + 내 저장함. 한 번에 다 못 하면 `last_run.json` 기준 시각이 가장 오래된 계정부터 이어서 한다.
+- 계정당 프로필 1회 열람(스크롤 1~2회면 충분: 3일치 신규만). browser_batch 로 7계정씩 navigate+js.
 - 각 계정 프로필을 열고 그리드에서 코드 수집(스크롤 4회, 36~72개). instagram.com 은 CSP 때문에 외부 fetch(github.io) 불가 → 
   "이미 있는지"는 코드 안의 생성시각으로 거른다: ms = (base64(code)>>23) + 1314220021721. 계정별 기준 시각(마지막 최신화 시각) 이후 것만 신규.
 - 저장함: `fetch('/api/v1/feed/saved/posts/?max_id=..')` (x-ig-app-id 936619743392459 헤더) 로 최신부터 가져와 `ord/order.json` 첫 코드가 나올 때까지가 신규.
@@ -28,3 +29,18 @@
 
 ## 기준 시각 기록
 `last_run.json` 에 이번 실행 시각(unix)을 계정별로 저장해서 다음 실행의 기준으로 쓴다.
+
+## 다운로드 요령 (중요)
+- 크롬은 **탭마다** 자동 다운로드 1회 후 다음 다운로드를 막는다. 다운로드가 Downloads 에 안 보이면 새 탭을 열어 같은 출처에서 다시 받는다
+  (데이터는 그 출처 localStorage/IndexedDB 에 두고 새 탭에서 읽어 저장).
+- 다른 출처로 옮길 데이터는 `https://syken999-maker.github.io/REF/azd-transfer#<data>` 처럼 해시로 넘겨 github.io 탭에서 받는다.
+- 사용할 크롬: 아이맥프로의 크롬(list_connected_browsers 의 onThisComputer:true). 다르면 select_browser.
+
+## 핀터레스트 패션필름 (pin/c5.txt, 카테고리 E)
+- kr.pinterest.com 검색 결과에서 `a[href*="/pin/"]` + img 해시 수집 → localStorage.pin_ff → 해시 전달로 내려받기 → `E pinId hash` 줄로 c5.txt 에 추가(기존 c1~c5 와 중복 제외).
+
+## REF 샷 (영상 레퍼런스에서 좋은 컷 캡처) — js/shots.js, js/shotx.js
+- youtube.com/robots.txt 탭에서 `fetch(REF-media/pipeline/js/shots.js)` 후 eval → `SH.start()`. 큐 `sh2_q`(shots_q.json, feed.json 중 모션그래픽 제외 유튜브), 진행 `sh2_i`.
+- 영상마다 watch 페이지를 같은 출처 iframe 으로 열어 16배속 스캔 → 컷 분리 → 대비/선명도/색감/노출 점수 → 상위 35%(6~30장), 중복 제거 → 720w JPEG 를 IndexedDB `azd_sh2` 에.
+- 내보내기: **새 탭** robots.txt 에서 shotx.js 실행 → `azd_shots_*.zip` → 스테이징 확인 후 같은 탭에서 `__del()`.
+- 컨트롤러 탭은 창에서 활성(보이는) 상태여야 한다. 새 탭을 만들면 컨트롤러가 백그라운드가 되니 내보내기 탭은 끝나면 바로 닫는다.
