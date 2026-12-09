@@ -2,7 +2,7 @@ import json,os,re,glob,collections
 import os as _o; S=_o.path.dirname(_o.path.abspath(__file__))+'/'
 REPO='/home/claude/ref/angle-gallery/'
 # pins
-pins=[l.split() for f in ('c1.txt','c2.txt','c3.txt','c4.txt') for l in open(S+'pin/'+f) if l.strip()]
+pins=[l.split() for f in ('c1.txt','c2.txt','c3.txt','c4.txt','c5.txt') for l in open(S+'pin/'+f) if l.strip()]
 seen=set();pp=[]
 for c,i,h in pins:
     if i in seen: continue
