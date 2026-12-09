@@ -1,6 +1,6 @@
 // 새 탭의 youtube.com/robots.txt에서 실행: IndexedDB azd_sh 의 캡처를 zip(무압축)으로 내려받고 지움.
 (async()=>{
-const DB=()=>new Promise((res,rej)=>{const o=indexedDB.open('azd_sh',1);o.onupgradeneeded=()=>{const d=o.result;d.createObjectStore('f');d.createObjectStore('m')};o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error)});
+const DB=()=>new Promise((res,rej)=>{const o=indexedDB.open('azd_sh2',1);o.onupgradeneeded=()=>{const d=o.result;d.createObjectStore('f');d.createObjectStore('m')};o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error)});
 const T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
 const crc=u=>{let c=~0;for(let i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return(~c)>>>0};
 const d=await DB();const all=async st=>new Promise(r=>{const t=d.transaction(st);const s=t.objectStore(st);const ks=[],vs=[];s.openCursor().onsuccess=e=>{const c=e.target.result;if(c){ks.push(c.key);vs.push(c.value);c.continue()}else r([ks,vs])}});

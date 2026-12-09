@@ -3,7 +3,7 @@
 // 내보내기는 새 탭(robots.txt)에서 SHX.export() → Downloads/azd_shots_NNN.zip
 (()=>{
 const S=ms=>new Promise(r=>setTimeout(r,ms));
-const DB=()=>new Promise((res,rej)=>{const o=indexedDB.open('azd_sh',1);o.onupgradeneeded=()=>{const d=o.result;d.createObjectStore('f');d.createObjectStore('m')};o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error)});
+const DB=()=>new Promise((res,rej)=>{const o=indexedDB.open('azd_sh2',1);o.onupgradeneeded=()=>{const d=o.result;d.createObjectStore('f');d.createObjectStore('m')};o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error)});
 const put=async(st,k,v)=>{const d=await DB();await new Promise((r,j)=>{const t=d.transaction(st,'readwrite');t.objectStore(st).put(v,k);t.oncomplete=r;t.onerror=()=>j(t.error)});d.close()};
 const LS=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
 const W=window.SH={running:false,log:[],cur:null};
@@ -47,11 +47,11 @@ async function one(vid){
   const b=await new Promise(r=>C.toBlob(r,'image/jpeg',.8));if(!b)continue;n++;const name=String(n).padStart(2,'0')+'_'+Math.round(o.t);
   await put('f',vid+'/'+name+'.jpg',b);out.push([name,Math.round(o.t*10)/10,+o.sc.toFixed(2),vw,vh])}
  const meta={vid,dur:Math.round(dur),n:sam.length,shots:shots.length,cand:cand.length,keep:out};await put('m',vid,meta);return meta}
-W.start=async()=>{if(W.running)return'already';W.running=true;let f=document.getElementById('yf');if(!f){document.body.innerHTML='';document.body.style.cssText='margin:0;background:#000';f=document.createElement('iframe');f.id='yf';f.allow='autoplay';f.style.cssText='width:1280px;height:820px;border:0';document.body.appendChild(f)}
- const q=LS('sh_q')||[];while(W.running){const i=LS('sh_i')||0;if(i>=q.length){W.running=false;W.log.push('ALL DONE');break}const vid=q[i];W.cur=vid;let r;
+W.start=async()=>{if(W.running)return'already';W.running=true;const TK=String(Math.random());localStorage.setItem('sh2_owner',TK);let f=document.getElementById('yf');if(!f){document.body.innerHTML='';document.body.style.cssText='margin:0;background:#000';f=document.createElement('iframe');f.id='yf';f.allow='autoplay';f.style.cssText='width:1280px;height:820px;border:0';document.body.appendChild(f)}
+ const q=LS('sh2_q')||[];while(W.running&&localStorage.getItem('sh2_owner')===TK){const i=LS('sh2_i')||0;if(i>=q.length){W.running=false;W.log.push('ALL DONE');break}const vid=q[i];W.cur=vid;let r;
   try{r=await Promise.race([one(vid),S(300000).then(()=>({vid,err:'timeout'}))])}catch(e){r={vid,err:String(e).slice(0,80)}}
-  if(r.err){const e=LS('sh_err')||{};e[vid]=r.err;LS('sh_err',e)}const st=LS('sh_st')||{ok:0,shots:0,err:0};if(r.err)st.err++;else{st.ok++;st.shots+=r.keep.length}LS('sh_st',st);
-  W.log.push(vid+' '+(r.err||r.keep.length));if(W.log.length>30)W.log.shift();LS('sh_i',i+1);f.src='about:blank';await S(400)}return'stopped'};
+  if(r.err){const e=LS('sh2_err')||{};e[vid]=r.err;LS('sh2_err',e)}const st=LS('sh2_st')||{ok:0,shots:0,err:0};if(r.err)st.err++;else{st.ok++;st.shots+=r.keep.length}LS('sh2_st',st);
+  W.log.push(vid+' '+(r.err||r.keep.length));if(W.log.length>30)W.log.shift();LS('sh2_i',i+1);f.src='about:blank';await S(400)}return'stopped'};
 W.stop=()=>{W.running=false;return'stopping'};
-W.status=()=>({i:LS('sh_i'),of:(LS('sh_q')||[]).length,st:LS('sh_st'),cur:W.cur,run:W.running,log:W.log.slice(-6).join(' | ')});
+W.status=()=>({i:LS('sh2_i'),of:(LS('sh2_q')||[]).length,st:LS('sh2_st'),cur:W.cur,run:W.running,log:W.log.slice(-6).join(' | ')});
 })();'SH ok'
