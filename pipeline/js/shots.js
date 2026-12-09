@@ -14,7 +14,7 @@ function feat(x,w,h){const d=x.getImageData(0,0,w,h).data;const n=w*h;const L=ne
  for(let i=0;i<64;i++)hist[i]/=n;return{m,sd,col,sh:lap/c,hist}}
 const hd=(a,b)=>{let s=0;for(let i=0;i<64;i++)s+=Math.abs(a[i]-b[i]);return s};
 async function one(vid){
- const f=document.getElementById('yf');f.src='https://www.youtube.com/watch?v='+vid;await S(2500);
+ const f=document.getElementById('yf');f.src='https://www.youtube.com/watch?v='+vid;clearInterval(W.mi);W.mi=setInterval(()=>{try{f.contentDocument.querySelectorAll('video').forEach(e=>{e.muted=true;e.volume=0})}catch(e){}},50);await S(2500);
  let v,d,p;for(let i=0;i<50;i++){try{d=f.contentDocument;v=d.querySelector('video.html5-main-video');p=d.getElementById('movie_player')}catch(e){}if(v&&v.readyState>=2&&isFinite(v.duration)&&v.duration>0&&!(p&&p.classList.contains('ad-showing')))break;
   if(p&&p.classList.contains('ad-showing')){if(v)v.muted=true;d.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button')?.click()}
   if(d&&d.querySelector('.ytp-error,.yt-playability-error-supported-renderers:not([hidden])')&&i>6)return{vid,err:'unavailable'};await S(600)}
@@ -56,7 +56,7 @@ W.start=async()=>{if(W.running)return'already';W.running=true;const TK=String(Ma
   try{r=await Promise.race([one(vid),S(300000).then(()=>({vid,err:'timeout'}))])}catch(e){r={vid,err:String(e).slice(0,80)}}
   W.hv=W.hv||{};if((r.err==='hidden'||r.err==='nosamples')&&(W.hv[vid]=(W.hv[vid]||0)+1)<=4){W.hid=(W.hid||0)+1;W.log.push(vid+' wait-visible');f.src='about:blank';await S(60000);continue}
   if(r.err){const e=LS('sh2_err')||{};e[vid]=r.err;LS('sh2_err',e)}const st=LS('sh2_st')||{ok:0,shots:0,err:0};if(r.err)st.err++;else{st.ok++;st.shots+=r.keep.length}LS('sh2_st',st);
-  W.log.push(vid+' '+(r.err||r.keep.length));if(W.log.length>30)W.log.shift();LS('sh2_i',i+1);f.src='about:blank';await S(400)}return'stopped'};
+  W.log.push(vid+' '+(r.err||r.keep.length));if(W.log.length>30)W.log.shift();LS('sh2_i',i+1);f.src='about:blank';await S(400)}clearInterval(W.mi);return'stopped'};
 W.stop=()=>{W.running=false;return'stopping'};
 W.status=()=>({fb:W.fb||0,hid:W.hid||0,i:LS('sh2_i'),of:(LS('sh2_q')||[]).length,st:LS('sh2_st'),cur:W.cur,run:W.running,log:W.log.slice(-6).join(' | ')});
 })();'SH ok'
