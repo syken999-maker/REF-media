@@ -58,3 +58,8 @@
 - 영상마다 watch 페이지를 같은 출처 iframe 으로 열어 16배속 스캔 → 컷 분리 → 대비/선명도/색감/노출 점수 → 상위 35%(6~30장), 중복 제거 → 720w JPEG 를 IndexedDB `azd_sh2` 에.
 - 내보내기: **새 탭** robots.txt 에서 shotx.js 실행 → `azd_shots_*.zip` → 스테이징 확인 후 같은 탭에서 `__del()`.
 - 컨트롤러 탭은 창에서 활성(보이는) 상태여야 한다. 새 탭을 만들면 컨트롤러가 백그라운드가 되니 내보내기 탭은 끝나면 바로 닫는다.
+
+### REF 샷 저장·빌드
+- 받은 zip 풀기 → 'hidden' 실패분(shots<=1 && n>=300) 제외 → 이미지 `REF-shots/s/<vid>/` (repo 0), 메타 `pipeline/shots_meta/<vid>.json`, 위치 `pipeline/shots_loc.json`(vid→0/1/2 = REF-shots/REF-shots2/REF-shots3).
+- REF-shots 가 900MB 넘으면 REF-shots2 로. build_nx.py 가 feed.json 의 제목·카테고리·공개일로 NX.sh 를 만든다(사이트 'REF 샷').
+- REF-media 는 다른 작업(인스타 최신화)도 push 하므로 push 전 `git fetch --depth=50 origin main && git rebase origin/main`, REF 도 pull --rebase 후 **반드시 다시 빌드**해서 덮어쓰기 사고 방지.
