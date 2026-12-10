@@ -4,7 +4,7 @@
 <title>NEWX REF SITE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#171719;--panel:#1f1f22;--line:#2f2f33;--fg:#edebe6;--mut:#8e8e93;--acc:#d3fd6a;--pin:#e0524a;--ig:#c561a8;--yt:#e8e8e8;--cap:#5aa7d8;color-scheme:dark}
+:root{--bg:#171719;--panel:#1f1f22;--line:#2f2f33;--fg:#edebe6;--mut:#8e8e93;--acc:#d3fd6a;--pin:#e0524a;--ig:#c561a8;--yt:#e8e8e8;--cap:#5aa7d8;--sh:#f0b44c;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
 header{padding:28px 24px 14px}
@@ -34,7 +34,7 @@ a.t,div.t{position:relative;display:block;aspect-ratio:16/9;background:var(--pan
 .t:hover img{transform:scale(1.04)}
 .t:focus-visible{outline:2px solid var(--acc)}
 .tag{position:absolute;left:6px;top:6px;font-size:10.5px;padding:1px 6px;border-radius:0;background:rgba(0,0,0,.72);color:#fff;letter-spacing:.03em;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag.pin{border-left:3px solid var(--pin)}.tag.ig{border-left:3px solid var(--ig)}.tag.yt{border-left:3px solid var(--yt)}.tag.cap{border-left:3px solid var(--cap)}
+.tag.pin{border-left:3px solid var(--pin)}.tag.ig{border-left:3px solid var(--ig)}.tag.yt{border-left:3px solid var(--yt)}.tag.cap{border-left:3px solid var(--cap)}.tag.sh{border-left:3px solid var(--sh)}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:11.5px;line-height:1.3;opacity:0;transition:opacity .2s}
 .t:hover .cap,.t:focus-visible .cap{opacity:1}
 .cap b{display:block;font-weight:600}
@@ -87,7 +87,7 @@ const NX=window.NX;
 const PC={L:'로우앵글',T:'탑다운',D:'더치앵글',F:'프레임 속 프레임',W:'와이드·초광각',C:'클로즈업',S:'실루엣·역광',Y:'대칭',M:'MV 스타일',O:'오버숄더',R:'반사',N:'야간',H:'하이앵글',A:'애니 시네마틱',B:'애니 영화 장면',G:'극장판·지브리',U:'3D 애니',V:'애니 MV',Z:'스타일라이즈 애니',P:'애니 앵글',E:'패션필름'};
 const YC={S:'영화 명장면 모음',M:'MV·단편·영상',T:'촬영 분석·강의',A:'애니 장면 모음',V:'애니 MV',O:'애니 단편'};
 const WN={film:'브랜드필름',ad:'광고',meme:'밈'};
-const PN={pin:'핀터레스트',ig:'인스타그램',yt:'유튜브 영상',cap:'영상캡처'};
+const PN={pin:'핀터레스트',ig:'인스타그램',yt:'유튜브 영상',cap:'영상캡처',sh:'REF 샷'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fmt(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
@@ -99,6 +99,7 @@ NX.pin.forEach(([c,id,h])=>{if(seenH.has(h))return;seenH.add(h);items.push({p:'p
 const YT={};
 NX.yt.forEach(([id,t,ch,d,k,pd])=>{YT[id]={t,ch,d,k,pd};items.push({p:'yt',c:YC[k]||k,u:'https://www.youtube.com/watch?v='+id,i:'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg',t:t,ch:ch,d:d,pd:pd||''})});
 Object.keys(NX.yf).forEach(vid=>{const y=YT[vid]||{t:vid,ch:'',k:'M'};Object.keys(NX.yf[vid]).sort().forEach(f=>{const m=f.match(/^(\d+)_(\d+)\.jpg$/);if(!m)return;const sec=+m[2];items.push({p:'cap',c:YC[y.k]||'기타',u:'https://www.youtube.com/watch?v='+vid+'&t='+sec+'s',i:NX.yf[vid][f],t:y.t,ch:y.ch,ts:fmt(sec),pd:y.pd||''})})});
+(NX.sh||[]).forEach(([vid,t,c,pd,fs])=>{fs.forEach(([n,b])=>{const sec=+(n.split('_')[1]||0);items.push({p:'sh',c:c,u:'https://www.youtube.com/watch?v='+vid+'&t='+sec+'s',i:NX.shb[b]+vid+'/'+n+'.jpg',t:t,ch:c,ts:fmt(sec),pd:pd||''})})});
 /* 인스타: 작가별 */
 const AR=NX.ig.artists; // [{u,fn,posts:[...]}]
 const WH=NX.wh; // [[g,file,ratio]]
@@ -129,13 +130,13 @@ $('#lbx').onclick=()=>$('#lb').classList.remove('on');
 $('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')};
 document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowRight'&&lbIdx<lbList.length-1)openLb(lbList,lbIdx+1);if(e.key==='ArrowLeft'&&lbIdx>0)openLb(lbList,lbIdx-1)});
 function tile(x,list){
- const lb=x.p==='cap'||x.p==='wh';
+ const lb=x.p==='cap'||x.p==='sh'||x.p==='wh';
  const a=document.createElement(lb?'div':'a');a.className='t'+(x.sq?' sq':'');
  if(lb){a.tabIndex=0;a.onclick=()=>openLb(list,list.indexOf(x));a.onkeydown=e=>{if(e.key==='Enter')a.onclick()}}else{a.href=x.u;a.target='_blank';a.rel='noopener noreferrer'}
  {const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.alt='';im.src=x.i;if(x.p==='yt'){im.onerror=()=>a.classList.add('err')}a.appendChild(im)}
  if(x.p==='yt'){const fb=document.createElement('div');fb.className='fb';fb.innerHTML='<strong>'+esc(x.t)+'</strong><span>'+esc(x.ch)+'</span>';a.appendChild(fb)}
  const tg=document.createElement('span');tg.className='tag '+(x.p==='wh'?'ig':x.p);tg.textContent=x.c;a.appendChild(tg);
- if(x.t){const cp=document.createElement('div');cp.className='cap';if(x.p==='cap'||x.p==='yt'){const b=document.createElement('b');b.textContent=x.t;cp.appendChild(b)}const s=document.createElement('span');s.textContent=x.p==='cap'?(x.ts+' · '+x.ch):x.p==='yt'?x.ch:x.t;cp.appendChild(s);a.appendChild(cp)}
+ if(x.t){const cp=document.createElement('div');cp.className='cap';if(x.p==='cap'||x.p==='sh'||x.p==='yt'){const b=document.createElement('b');b.textContent=x.t;cp.appendChild(b)}const s=document.createElement('span');s.textContent=(x.p==='cap'||x.p==='sh')?(x.ts+' · '+x.ch):x.p==='yt'?x.ch:x.t;cp.appendChild(s);a.appendChild(cp)}
  if(x.d){const d=document.createElement('span');d.className='dur';d.textContent=x.d;a.appendChild(d)}
  {const k=ik(x);if(FV.has('i:'+k))a.classList.add('isf');a.appendChild(starBtn(k,'tile',on=>{a.classList.toggle('isf',on);if(fp==='fav'&&!on)render()}));if(x.p!=='wh')a.appendChild(delBtn(k,'tile',a))}
  return a}
@@ -213,7 +214,7 @@ function render(){lzReset();
  const favItem=x=>FV.has('i:'+ik(x))||FV.has('p:'+x.p)||(x.p==='ig'?(x.wh?(FV.has('w:'+x.wk)||FV.has('a:workhard')):(FV.has('a:'+x.t.slice(1))||FV.has('g:'+UG[x.t.slice(1)]))):FV.has('c:'+x.c));
  const favList=items.concat(igTiles).filter(x=>favItem(x)&&!HD.has(ik(x))&&!GD.has(ik(x)));
  favCountFn=()=>{const n=items.concat(igTiles).filter(favItem).length;const b=document.querySelector('#plat button[data-v="fav"] i');if(b)b.textContent=n};
- const counts={pin:items.filter(x=>x.p==='pin').length,ig:igCount,yt:items.filter(x=>x.p==='yt').length,cap:items.filter(x=>x.p==='cap').length};
+ const counts={pin:items.filter(x=>x.p==='pin').length,ig:igCount,yt:items.filter(x=>x.p==='yt').length,cap:items.filter(x=>x.p==='cap').length,sh:items.filter(x=>x.p==='sh').length};
  const total=counts.pin+counts.ig+counts.yt+counts.cap;
  CS='p';chip(pl,'전체','all',total,fp,v=>{fp=v;fc='all';fa='all';render()});
  chip(pl,'★ 즐겨찾기','fav',favList.length,fp,v=>{fp=v;fc='all';fa='all';render();window.scrollTo(0,0)});
@@ -235,7 +236,7 @@ function render(){lzReset();
  if(fp==='fav'){CS='x';const fm=new Map();favList.forEach(x=>fm.set(x.c,(fm.get(x.c)||0)+1));
   if(!favList.length){g.innerHTML='<p class="emp">아직 즐겨찾기가 없어요.<br>분류·작가 칩의 ☆를 눌러 추가하면 여기에 모아 보여줘요.</p>';return}
   chip(cs,'모든 즐겨찾기','all',favList.length,fc,v=>{fc=v;render()});[...fm.entries()].forEach(([c,n])=>chip(cs,c,c,n,fc,v=>{fc=v;render()}));cs.className='row scroll';
-  const fl=xs(favList.filter(x=>(fc==='all'||x.c===fc)&&xm(x))).map(x=>x.wh?Object.assign({},x,{p:'wh'}):x);const lb2=fl.filter(x=>x.p==='cap'||x.p==='wh');LZ(g,fl,x=>tile(x,lb2),48);return}
+  const fl=xs(favList.filter(x=>(fc==='all'||x.c===fc)&&xm(x))).map(x=>x.wh?Object.assign({},x,{p:'wh'}):x);const lb2=fl.filter(x=>x.p==='cap'||x.p==='sh'||x.p==='wh');LZ(g,fl,x=>tile(x,lb2),48);return}
  let base=items.filter(x=>fp==='all'||x.p===fp);
  if(fp==='all')base=base.concat(igTiles.filter(x=>!x.wh));
  const cm=new Map();base.forEach(x=>cm.set(x.c,(cm.get(x.c)||0)+1));
@@ -244,7 +245,7 @@ function render(){lzReset();
  (fp==='all'?ents.filter(e=>!e[0].startsWith('@')):ents).forEach(([c,n])=>chip(cs,c,c,n,fc,v=>{fc=v;render()}));
  cs.className='row scroll';
  const list=xs(base.filter(x=>(fc==='all'||x.c===fc)&&xm(x)));if(!list.length){g.innerHTML='<p class="emp">검색 결과가 없어요.</p>';return}
- const lbl=list.filter(x=>x.p==='cap');
+ const lbl=list.filter(x=>x.p==='cap'||x.p==='sh');
  const fr=document.createDocumentFragment();
  LZ(g,list,x=>tile(x,lbl),60)}
 fetch('https://api.github.com/repos/syken999-maker/REF/contents/angle-gallery/del?ref=main').then(r=>r.ok?r.json():[]).then(L=>Promise.all((Array.isArray(L)?L:[]).filter(f=>/\.txt$/.test(f.name)).map(f=>fetch(f.download_url).then(r=>r.ok?r.text():'').catch(()=>'')))).then(T=>{const n0=GD.size;T.join('\n').split('\n').map(s=>s.trim()).filter(Boolean).forEach(k=>GD.add(k));if(GD.size>n0)render()}).catch(()=>{});
