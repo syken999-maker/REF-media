@@ -25,9 +25,14 @@ if os.path.exists(S+'ig/meta_new.json'): meta.update(json.load(open(S+'ig/meta_n
 UG=dict(json.load(open(S+'acc_list.json')))
 GO=['추천','광고','뮤직비디오','시네마틱·촬영·VFX','감독·촬영감독','제작사·스튜디오','내 저장함','기존 수집']
 isz=json.load(open(S+'ig/img_sizes.json'))
-L1=set(os.listdir(REPO+'igp'));MD='/home/claude/ref-media/m/';L2=set(os.listdir(MD)) if os.path.isdir(MD) else set()
-MED='https://syken999-maker.github.io/REF-media/m/'
-def loc(n): return ('igp/'+n) if n in L1 else (MED+n) if n in L2 else None
+L1=set(os.listdir(REPO+'igp'))
+# 미디어 저장소 여러 개 (각 Pages 사이트 1GB 한도). clone 경로가 없으면 건너뜀.
+MEDIA=[('/home/claude/ref-media/m/','https://syken999-maker.github.io/REF-media/m/')]+[('/home/claude/ref-media%d/m/'%k,'https://syken999-maker.github.io/REF-media%d/m/'%k) for k in range(2,10)]
+MIDX={}
+for d,u in MEDIA:
+    if os.path.isdir(d):
+        for f in os.listdir(d): MIDX.setdefault(f,u)
+def loc(n): return ('igp/'+n) if n in L1 else (MIDX[n]+n) if n in MIDX else None
 arts=collections.OrderedDict()
 skipped=0
 for code,x in meta.items():

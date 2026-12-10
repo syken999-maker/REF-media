@@ -27,10 +27,24 @@
 - `python3 build_nx.py` → ref-media push(≤50MB 배치) → REF index.html push → gh run list 로 배포 확인 → 라이브 검증(새 파일 HEAD 200).
 - 커밋 꼬리말: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 
+## 미디어 저장소 여러 개 (용량)
+- GitHub Pages 사이트는 1개당 약 1GB 한도. `REF-media`(m/) 가 약 800MB 로 거의 찼으므로 **새 미디어는 `REF-media2`(m/) 에 넣는다**. 그것도 900MB 를 넘으면 `REF-media3`, … 순서.
+- 각 저장소를 `/home/claude/ref-media2` 처럼 clone 해 두면 build_nx.py 가 자동으로 찾아 URL(`https://syken999-maker.github.io/REF-media2/m/…`)을 붙인다. 빌드 전 모든 미디어 저장소를 clone 할 것.
+- **계정당 개수 제한 없음** (사용자 지시 2026-12-10). 새 게시물은 전부 넣는다. 제품 문구 글만 제외.
+
+## 밀린 목록 `pending.json`
+- 이전 실행에서 찾았지만 아직 못 넣은 계정 게시물 `{code: username}`. 이번 실행의 새 코드보다 **먼저** 받고, 사이트에 들어간 것은 목록에서 지운다.
+
+## 요청 제한 (429)
+- `/api/v1/media/<id>/info/` 가 429(빈 응답)를 주면 블록. 2 lane, 1.6초 간격 이하로. 블록되면 20분 쉬고 재개, 다시 막히면 그 실행은 거기까지 하고 남은 것은 pending.json 에 둔다.
+- 못 받은 계정은 last_run.json 기준 시각을 갱신하지 않는다.
+
 ## 기준 시각 기록
 `last_run.json` 에 이번 실행 시각(unix)을 계정별로 저장해서 다음 실행의 기준으로 쓴다.
 
 ## 다운로드 요령 (중요)
+- 같은 탭이라도 **다른 URL로 navigate 하면** 다시 1회 다운로드할 수 있다 (예: instagram.com/robots.txt?n=1, ?n=2 …). 파일은 IndexedDB 에 모아 두고 800MB 단위 zip 으로 내보낸다.
+- 프로필 순회는 한 탭에서 `history.pushState`+`popstate` 로 SPA 이동하면 빠르다(계정당 2~3초). 없는 계정에서는 페이지가 새로 로드되니 진행 위치를 localStorage 에 저장해 두고 다시 주입한다. window.open 으로 탭을 따로 열면 탭 그룹이 풀려 제어를 잃으니 쓰지 말 것.
 - 크롬은 **탭마다** 자동 다운로드 1회 후 다음 다운로드를 막는다. 다운로드가 Downloads 에 안 보이면 새 탭을 열어 같은 출처에서 다시 받는다
   (데이터는 그 출처 localStorage/IndexedDB 에 두고 새 탭에서 읽어 저장).
 - 다른 출처로 옮길 데이터는 `https://syken999-maker.github.io/REF/azd-transfer#<data>` 처럼 해시로 넘겨 github.io 탭에서 받는다.
