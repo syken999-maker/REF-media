@@ -63,3 +63,4 @@
 - 받은 zip 풀기 → 'hidden' 실패분(shots<=1 && n>=300) 제외 → 이미지 `REF-shots/s/<vid>/` (repo 0), 메타 `pipeline/shots_meta/<vid>.json`, 위치 `pipeline/shots_loc.json`(vid→0/1/2 = REF-shots/REF-shots2/REF-shots3).
 - REF-shots 가 900MB 넘으면 REF-shots2 로. build_nx.py 가 feed.json 의 제목·카테고리·공개일로 NX.sh 를 만든다(사이트 'REF 샷').
 - REF-media 는 다른 작업(인스타 최신화)도 push 하므로 push 전 `git fetch --depth=50 origin main && git rebase origin/main`, REF 도 pull --rebase 후 **반드시 다시 빌드**해서 덮어쓰기 사고 방지.
+- 진단(12/12): 일부 영상은 16배속 재생 중 requestVideoFrameCallback 이 한 번도 안 불리고(n=0), seek 대체 캡처도 같은 프레임만 나와 'hidden' 으로 오판된다(창은 보이는 상태). 다음엔 rVFC 대신 재생 중 setInterval(drawImage) 샘플링 + 프레임 동일하면 재생속도 4배로 재시도를 넣을 것. 'hidden'/'nosamples' 로 실패한 영상(sh2_err)은 대기열 끝에 다시 넣기.
