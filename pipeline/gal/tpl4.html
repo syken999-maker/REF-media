@@ -168,8 +168,7 @@ function renderSV(g){
  L=L.filter(c=>{const [a,p]=PIX[c];return pm(a,p)});
  if(SORT==='new')L=L.slice().sort((x,y)=>(PIX[y][1].ts||0)-(PIX[x][1].ts||0));
  if(!L.length){g.innerHTML='<p class="emp">검색 결과가 없어요.</p>';return}
- const list=L.map(c=>{const [a,p]=PIX[c];const s=p.s.find(z=>z.k==='i')||p.s[0];return {p:'ig',c:'@'+a.u,u:'https://www.instagram.com/p/'+c+'/',i:s.f&&s.k==='i'?s.f:(s.p||s.f),t:'@'+a.u,sq:true,cap:p.cap}});
- LZ(g,list,x=>tile(x,list),48)}
+ g.className='feeds';LZ(g,L,c=>{const [a,p]=PIX[c];return feedEl(a,p)},6)}
 function renderIG(g){
  const gp=$('#grp');gp.innerHTML='';CS='g';
  const gcnt={};AR.forEach(a=>{const k=a.g||'기존 수집';gcnt[k]=(gcnt[k]||0)+a.posts.length});
