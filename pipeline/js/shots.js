@@ -21,7 +21,7 @@ async function one(vid){
   if(d&&d.querySelector('.ytp-error,.yt-playability-error-supported-renderers:not([hidden])')&&i>6)return{vid,err:'unavailable'};await S(600)}
  if(!v||!isFinite(v.duration))return{vid,err:'noload'};
  for(let i=0;i<120&&p&&p.classList.contains('ad-showing');i++){v.muted=true;d.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button')?.click();await S(500)}
- v.muted=true;const dur=v.duration;if(dur>2700)return{vid,err:'long',dur};
+ v.muted=true;if(v.mediaKeys)return{vid,err:'drm'};const dur=v.duration;if(dur>2700)return{vid,err:'long',dur};
  const c=document.createElement('canvas');c.width=64;c.height=36;const x=c.getContext('2d',{willReadFrequently:true});
  v.pause();v.currentTime=0;await new Promise(r=>{v.addEventListener('seeked',r,{once:true});setTimeout(r,4000)});
  const sam=[];let last=-1,stop=false;const cb=(now,md)=>{if(stop)return;if(md.mediaTime-last>=.2){last=md.mediaTime;try{x.drawImage(v,0,0,64,36);const F=feat(x,64,36);F.t=md.mediaTime;sam.push(F)}catch(e){}}v.requestVideoFrameCallback(cb)};
@@ -32,7 +32,7 @@ async function one(vid){
  if(sam.length<8)return{vid,err:'nosamples',n:sam.length,dur};
  // 컷 분리
  const shots=[];let cur=[sam[0]];for(let i=1;i<sam.length;i++){if(hd(sam[i].hist,sam[i-1].hist)>.55||sam[i].t-sam[i-1].t>3){shots.push(cur);cur=[]}cur.push(sam[i])}shots.push(cur);
- if(shots.length<=1&&dur>30)return{vid,err:'hidden',dur};
+ if(shots.length<=1&&dur>30)return{vid,err:v.mediaKeys?'drm':'hidden',dur};
  const cand=[];for(const s of shots){const len=s[s.length-1].t-s[0].t;if(s.length<2&&len<.4)continue;const ns=len>5?Math.ceil(len/4.5):1;for(let g=0;g<ns;g++){const k=s[Math.min(s.length-1,Math.floor((g+.5)*s.length/ns))];
   if(k.m<22||k.m>238||k.sd<16||k.sh<4)continue;if(k.t<1.5||k.t>dur-2)continue;cand.push({...k,len:len/ns})}}
  if(!cand.length)return{vid,err:'nocand',n:sam.length,shots:shots.length,dur};
