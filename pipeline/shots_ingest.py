@@ -2,7 +2,7 @@
 # zip 의 shots/<vid>/*.jpg 를 REF-shots 저장소(용량 따라 1→2→3)로, meta 를 pipeline/shots_meta 로.
 import json, os, sys, zipfile, shutil, tempfile
 P = os.path.dirname(os.path.abspath(__file__)) + '/'
-REPOS = ['/home/claude/ref-shots', '/home/claude/ref-shots2', '/home/claude/ref-shots3']
+REPOS = ['/home/claude/ref-shots', '/home/claude/ref-shots2']  # REF-shots3 는 인스타 미디어(m/) 넘침용
 LIM = 900e6
 loc = json.load(open(P + 'shots_loc.json')) if os.path.exists(P + 'shots_loc.json') else {}
 os.makedirs(P + 'shots_meta', exist_ok=True)
