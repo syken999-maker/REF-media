@@ -11,6 +11,10 @@
    (push 는 `git -c push.negotiate=true push`; REF 는 다른 커밋이 섞이므로 push 전 `git pull --rebase`)
 2. 빌드: `REPO` 경로는 build_nx.py 상단(/home/claude/ref/angle-gallery/), 미디어 목록은 /home/claude/ref-media/m/ 를 본다.
 
+## 음소거 (사용자 지시 2026-12-23, 매번 필수)
+- 브라우저 작업은 **항상 음소거**. 인스타 탭에 주입하는 스크립트에 `HTMLMediaElement.prototype.play` 를 감싸 `muted=true; volume=0` 으로 만들고, MutationObserver 로 새 video/audio 도 계속 음소거한다. 페이지가 새로 로드되면 다시 주입.
+- 크롬은 **아이맥 크롬 = list_connected_browsers 의 Browser 1 (2f483f3b-514d-4dce-9e93-43a2b6f43c5f)** 로 진행 (사용자 확인 2026-12-23). Browser 2 는 쓰지 않는다.
+
 ## 수집 (사용자 크롬, Claude in Chrome, instagram.com 로그인 계정 newxsunokay)
 - 대상 계정: `targets.json` (1,518개 — 사이트에 있는 모든 인스타 계정) + 내 저장함. 한 번에 다 못 하면 `last_run.json` 기준 시각이 가장 오래된 계정부터 이어서 한다.
 - 계정당 프로필 1회 열람(스크롤 1~2회면 충분: 3일치 신규만). browser_batch 로 7계정씩 navigate+js.
