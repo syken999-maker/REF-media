@@ -1,3 +1,5 @@
+> **항상 음소거**: 크롬에서 영상이 있는 페이지(인스타·유튜브·핀터레스트 등)를 열면 바로 페이지의 모든 video/audio 를 muted=true, volume=0 으로 만들고(50~200ms 간격으로 계속), 소리가 나는 상태로 재생하지 않는다. shots.js 는 이미 자동 음소거한다.
+
 # NEWX REF SITE — 인스타 정기 최신화 런북 (3일마다)
 
 사이트: https://syken999-maker.github.io/REF/angle-gallery/ (repo `syken999-maker/REF`, 페이지 `angle-gallery/index.html`)
