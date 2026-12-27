@@ -75,3 +75,9 @@
 - REF-media/m 이 GitHub Pages 1GB 한도(972MB)에 닿음 → **새 인스타 미디어는 REF-shots3/m/** 에 저장(proc4.py 기본 출력 = /home/claude/ref-shots3/m/, MEDIA_DIR 로 변경 가능). build_nx.py MEDIA 목록에 REF-shots3 포함.
 - REF-shots3 를 clone(/home/claude/ref-shots3) 하고 push 할 것. REF 샷 이미지는 REF-shots → REF-shots2 순.
 - REF-shots3 도 900MB 넘으면 사용자에게 새 저장소(REF-media2 등, build_nx 가 REF-media2~9 자동 인식)를 만들어 달라고 할 것.
+
+## 상태 (2026-12-27)
+- 밀린 목록 6,230개 처리 완료(pending.json 비움: 5,762개 추가, 나머지는 제품 문구·삭제된 글). 저장함 신규 13개 추가.
+- **REF-shots3/m 이 약 930MB 로 찼다.** 다음 새 미디어는 새 저장소(REF-media2 등)가 필요하다. 만들기 전에는 더 넣지 말 것.
+- last_run.json 은 이 실행에서 갱신하지 않았다(계정 스캔은 같은 날 15:13 KST 에 따로 시작된 실행이 진행).
+- 아이맥에서 미리 인코딩하면 빠르다: device_bash 에 ffmpeg·Pillow 가 있어 zip 을 아이맥에서 360px/540w 로 줄여 tar 로 옮긴 뒤 `nx_merge.py <tar...>` 로 병합.

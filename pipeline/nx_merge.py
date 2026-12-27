@@ -23,6 +23,7 @@ for a in sys.argv[1:]:
             tgt=pend['codes'].pop(c,None)
             if r[0] not in G:
                 g='내 저장함' if c in sv else G.get(tgt,'기존 수집');acc.append([r[0],g]);G[r[0]]=g;newacc.append(r[0])
+        for c in d.get('skip',{}): pend['codes'].pop(c,None)
         new=[c for c in d['saved'] if c in sv and c not in o['order']];o['order']=new+o['order']
 D(isz,'ig/img_sizes.json');D(mn,'ig/meta_new.json',ensure_ascii=False);D(o,'ord/order.json');D(acc,'acc_list.json',ensure_ascii=False);D(pend,'pending.json',ensure_ascii=False)
 print('files',nf,'posts',np,'pending',len(pend['codes']),'order',len(o['order']),o['order'][:10],'newacc',len(newacc),newacc[:15])
