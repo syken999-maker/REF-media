@@ -92,3 +92,8 @@
 - 탭이 가려지면 타이머가 분당 1회로 느려진다. javascript_tool 로 33초 대기 호출을 browser_batch 4개씩 이어 붙이면 정상 속도로 돈다. 약 50계정마다 페이지가 새로 로드되니 tick 코드로 다시 시작.
 - 새로 로드된 직후의 첫 계정은 응답이 안 잡혀 'none' 이 되므로 끝에 다시 돌린다.
 - **시작 전 REF-media / REF-shots3 최신 커밋을 확인할 것**: 같은 날 다른 실행과 겹친 적이 있다.
+
+## 저장 용량 (2027-01-01 갱신)
+- 인스타 미디어 저장 순서: REF-media(가득) → REF-shots3(가득) → REF-shots2(약 860MB, 거의 가득) → **REF-media2(m/, 현재 저장 위치)** → REF-media3.
+- proc4.py / nx_merge.py 는 MEDIA_DIR=/home/claude/ref-media2/m/ 로 실행. build_nx.py MEDIA 목록에 REF-shots2·REF-media2~9 포함(clone 해 두면 자동).
+- 12/27 밀린 게시물 7,842개 반영 완료(pending 47개는 미디어 없음). 아이맥 enc27.py 로 미리 인코딩 → azd_out_*.tar → nx_merge.py.

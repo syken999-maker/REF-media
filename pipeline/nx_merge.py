@@ -1,7 +1,7 @@
 # azd_out_*.tar(아이맥에서 미리 인코딩한 미디어 + azd_nx_*.json) 을 REF-shots3/m 과 메타에 병합. usage: nx_merge.py file.tar ...
 import sys,os,json,tarfile,io
 from PIL import Image
-W=os.path.dirname(os.path.abspath(__file__))+'/';MD=os.environ.get('MEDIA_DIR','/home/claude/ref-shots3/m/')
+W=os.path.dirname(os.path.abspath(__file__))+'/';MD=os.environ.get('MEDIA_DIR','/home/claude/ref-media2/m/')
 L=lambda p:json.load(open(W+p));cl=lambda s:s.encode('utf-16','surrogatepass').decode('utf-16','ignore') if isinstance(s,str) else s
 D=lambda o,p,**k:json.dump(o,open(W+p,'w'),**k)
 isz=L('ig/img_sizes.json');mn=L('ig/meta_new.json');o=L('ord/order.json');acc=L('acc_list.json');pend=L('pending.json');G=dict(acc)

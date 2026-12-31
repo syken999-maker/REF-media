@@ -1,4 +1,4 @@
-MD=__import__('os').environ.get('MEDIA_DIR','/home/claude/ref-shots3/m/');__import__('os').makedirs(MD,exist_ok=True)
+MD=__import__('os').environ.get('MEDIA_DIR','/home/claude/ref-media2/m/');__import__('os').makedirs(MD,exist_ok=True)
 import glob,os,subprocess,json,sys,zipfile,shutil
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
