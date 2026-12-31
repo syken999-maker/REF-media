@@ -33,7 +33,7 @@ for z in sorted(glob.glob(src+'/azd_r27_*.zip')):
     with tarfile.open(ot+'.part','w') as t:
         for h in sorted(have):
             if h.split('_')[0] in mine or any(h.startswith(c+'_') for c in mine): t.add(enc+'/'+h,arcname=h)
-        b=json.dumps({'meta':mine,'sv':[],'saved':[],'skip':{}},ensure_ascii=False).encode()
+        b=json.dumps({'meta':mine,'sv':[],'saved':[],'skip':{}}).encode()
         ti=tarfile.TarInfo('azd_nx_'+nn+'.json');ti.size=len(b);t.addfile(ti,io.BytesIO(b))
     os.rename(ot+'.part',ot);shutil.rmtree(tmp);shutil.rmtree(enc);print(nn,len(mine),flush=True)
 print('ALL DONE',flush=True)
