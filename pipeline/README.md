@@ -97,3 +97,7 @@
 - 인스타 미디어 저장 순서: REF-media(가득) → REF-shots3(가득) → REF-shots2(약 860MB, 거의 가득) → **REF-media2(m/, 현재 저장 위치)** → REF-media3.
 - proc4.py / nx_merge.py 는 MEDIA_DIR=/home/claude/ref-media2/m/ 로 실행. build_nx.py MEDIA 목록에 REF-shots2·REF-media2~9 포함(clone 해 두면 자동).
 - 12/27 밀린 게시물 7,842개 반영 완료(pending 47개는 미디어 없음). 아이맥 enc27.py 로 미리 인코딩 → azd_out_*.tar → nx_merge.py.
+
+## 남은 일 (2027-01-01)
+- REF 샷: 유튜브 큐(sh2_q 2,524개) 진행 중. 끝나면 sh2_err 의 실패분(hidden/nosamples/timeout) 재시도 후 **Vimeo 589개** 캡처 시작(player.vimeo.com 출처의 컨트롤러 페이지에서 같은 출처 iframe 으로 열어 같은 방식; 항상 음소거).
+- 인스타: 확인 못 한 계정 27개 → 주간 최신화(금 20:43)에서 처리.
