@@ -101,3 +101,11 @@
 ## 남은 일 (2027-01-01)
 - REF 샷: 유튜브 큐(sh2_q 2,524개) 진행 중. 끝나면 sh2_err 의 실패분(hidden/nosamples/timeout) 재시도 후 **Vimeo 589개** 캡처 시작(player.vimeo.com 출처의 컨트롤러 페이지에서 같은 출처 iframe 으로 열어 같은 방식; 항상 음소거).
 - 인스타: 확인 못 한 계정 27개 → 주간 최신화(금 20:43)에서 처리.
+
+## 2027-01-01 20:44 KST 주간 실행 (계정 스캔, 사이트 반영 못 함)
+- **이 예약 작업에 REF-media2 push 권한이 없었다**(연결 저장소가 REF, REF-media 뿐). 사용자가 저장소를 추가해 작업을 다시 만들어야 함. 그 전에는 새 미디어를 넣을 수 없다.
+- 1,521개 계정 전부 순회(DB `azd_u0101`): ok 1,300 · end 28(last_run 갱신 1,328) · cap 164(새 글이 많아 2페이지까지만, 기준 시각 유지) · 없는 계정 29(web_profile_info 404 확인).
+- 저장함 신규 0개. 새 게시물 5,411개 수집 → 제품 문구 196·유료광고 27 제외, 이미 사이트에 있던 1,765개 제외 → **3,424개를 pending.json 에 추가**(총 3,471).
+- 원본: 아이맥 `Downloads/2027-01-01/인스타_최신화_대기/azd_r0101_00~19.zip`(약 7.2GB), 메타 `azd_run0101.json`. 같은 폴더에서 `enc0101.py` 로 인코딩 → `out/azd_out_NN.tar`.
+- 반영 방법: tar 스테이징 → `MEDIA_DIR=/home/claude/ref-media2/m/ python3 nx_merge.py out/*.tar`(이미 사이트에 있는 코드는 자동으로 건너뜀) → build_nx.py → push. 예상 약 500MB 라 REF-media2(현재 약 314MB) 에 들어간다.
+- 스캔 요령: 없는 계정으로 SPA 이동하면 페이지가 통째로 새로 로드돼 tick 이 계속 끊긴다 → 남은 계정은 `/api/v1/users/web_profile_info/?username=` 404 로 먼저 걸러내면 빠르다.

@@ -5,7 +5,7 @@ W=os.path.dirname(os.path.abspath(__file__))+'/';MD=os.environ.get('MEDIA_DIR','
 L=lambda p:json.load(open(W+p));cl=lambda s:s.encode('utf-16','surrogatepass').decode('utf-16','ignore') if isinstance(s,str) else s
 D=lambda o,p,**k:json.dump(o,open(W+p,'w'),**k)
 isz=L('ig/img_sizes.json');mn=L('ig/meta_new.json');o=L('ord/order.json');acc=L('acc_list.json');pend=L('pending.json');G=dict(acc)
-nf=np=0;newacc=[]
+nf=np=0;newacc=[];pre=(set(mn)|set(L('ig/meta.json')))-set(pend['codes'])  # 이미 사이트에 있는 게시물은 건너뜀(미디어 중복 저장 방지)
 for a in sys.argv[1:]:
     t=tarfile.open(a);js=[]
     for m in t:
@@ -14,11 +14,13 @@ for a in sys.argv[1:]:
         b=t.extractfile(m).read()
         if n.endswith('.json'): js.append(json.loads(b));continue
         if not n.endswith(('.jpg','.mp4')): continue
+        if n[:11] in pre: continue
         if n.endswith('.jpg'): isz[n]=list(Image.open(io.BytesIO(b)).size)
         open(MD+n,'wb').write(b);nf+=1
     for d in js:
         sv=set(d['sv'])
         for c,r in d['meta'].items():
+            if c in pre: continue
             r[1]=cl(r[1]);r[5]=cl(r[5]);mn[c]=r;np+=1
             tgt=pend['codes'].pop(c,None)
             if r[0] not in G:
